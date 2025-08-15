@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Futuristic Blog - Light Theme</title>
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+ 
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; color: #333; transition: background-color 0.3s, color 0.3s; }
+    .navbar { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.1); }
+    .nav-link { color: #333 !important; position: relative; }
+    .nav-link::after { content: ""; position: absolute; width: 0; height: 2px; background: #0d6efd; left: 0; bottom: 0; transition: 0.3s; }
+    .nav-link:hover::after { width: 100%; }
+    .hero { background: linear-gradient(135deg, rgba(0,123,255,0.2), rgba(255,193,7,0.2)); padding: 80px 20px; text-align: center; }
+    .hero h1 { font-weight: bold; animation: glow 2s infinite alternate; }
+    @keyframes glow { from { text-shadow: 0 0 5px #0d6efd; } to { text-shadow: 0 0 15px #ffc107; } }
+    .search-filter { margin: 40px 0 20px; }
+    .card { border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: transform 0.3s; }
+    .card:hover { transform: translateY(-5px) scale(1.02); }
+    .card img { height: 200px; object-fit: cover; }
+    footer { background: rgba(255, 255, 255, 0.9); padding: 20px 0; border-top: 1px solid rgba(0,0,0,0.1); }
+    footer i { font-size: 1.5rem; margin: 0 10px; transition: color 0.3s, transform 0.3s; }
+    footer i:hover { color: #0d6efd; transform: scale(1.2); }
+    body.dark-mode { background-color: #0d0d0d; color: white; }
+    body.dark-mode .navbar, body.dark-mode footer { background: rgba(255, 255, 255, 0.05); border-color: rgba(255,255,255,0.1); }
+    body.dark-mode .nav-link { color: white !important; }
+    body.dark-mode .card { background: rgba(255,255,255,0.05); color: white; }
+  </style>
+</head>
+<body>
+
+  
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="#">Blog</a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+          <li class="nav-item">
+            <button class="btn btn-sm btn-outline-secondary ms-3" id="themeToggle">
+              <i class="bi bi-moon"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <section class="hero" data-aos="fade-up">
+    <h1>Welcome to the  Blogging </h1>
+    <p class="lead">Read. Learn. Explore.</p>
+    <a href="#blog" class="btn btn-primary mt-3">Explore Blogs</a>
+  </section>
+
+  <div class="container search-filter">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <input type="text" class="form-control" id="searchInput" placeholder="Search blog posts...">
+      </div>
+      <div class="col-md-6">
+        <select class="form-select" id="categorySelect">
+          <option value="all" selected>All Categories</option>
+          <option value="tech">Technology</option>
+          <option value="space">Space</option>
+          <option value="innovation">Innovation</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="container my-5" id="blog">
+    <div class="row g-4" id="blogCards">
+     
+    </div>
+  </div>
+
+  
+  <footer class="text-center">
+    <div class="container">
+      <p>Connect with us</p>
+      <a href="#"><i class="bi bi-facebook"></i></a>
+      <a href="#"><i class="bi bi-twitter"></i></a>
+      <a href="#"><i class="bi bi-instagram"></i></a>
+      <p class="mt-3">&copy; 2025 FutureBlog. All rights reserved.</p>
+    </div>
+  </footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+  
+    const toggleBtn = document.getElementById('themeToggle');
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      toggleBtn.innerHTML = document.body.classList.contains('dark-mode')
+        ? '<i class="bi bi-sun"></i>'
+        : '<i class="bi bi-moon"></i>';
+    });
+
+  
+    const blogs = [
+      {id:1,title:"The Future of AI",desc:"Discover how artificial intelligence is shaping the future of humanity.",img:"OIP.webp",category:"tech"},
+      {id:2,title:"Exploring Space",desc:"A deep dive into humanity’s quest to reach the stars.",img:"download.webp",category:"space"},
+      {id:3,title:"Innovations in Tech",desc:"Breaking down the most exciting technological advances.",img:"download (1).webp",category:"innovation"}
+    ];
+
+    const blogCardsContainer = document.getElementById('blogCards');
+    const searchInput = document.getElementById('searchInput');
+    const categorySelect = document.getElementById('categorySelect');
+
+   
+    function renderBlogs() {
+      blogCardsContainer.innerHTML = '';
+      const searchValue = searchInput.value.toLowerCase();
+      const categoryValue = categorySelect.value;
+
+      blogs.forEach(blog => {
+        if(
+          (categoryValue==='all' || blog.category===categoryValue) &&
+          (blog.title.toLowerCase().includes(searchValue) || blog.desc.toLowerCase().includes(searchValue))
+        ){
+          const col = document.createElement('div');
+          col.className = "col-md-4";
+          col.setAttribute("data-aos","fade-up");
+          col.innerHTML = `
+            <div class="card">
+              <img src="${blog.img}" class="card-img-top" alt="${blog.title}">
+              <div class="card-body">
+                <h5 class="card-title">${blog.title}</h5>
+                <p class="card-text">${blog.desc}</p>
+                <a href="details.html?id=${blog.id}" class="btn btn-primary btn-sm">Read More</a>
+              </div>
+            </div>
+          `;
+          blogCardsContainer.appendChild(col);
+        }
+      });
+      AOS.refresh(); 
+    }
+
+
+    renderBlogs();
+
+   
+    searchInput.addEventListener('input', renderBlogs);
+    categorySelect.addEventListener('change', renderBlogs);
+  </script>
+</body>
+</html>
